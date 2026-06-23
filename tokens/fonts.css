@@ -1,0 +1,14 @@
+/* ============================================================
+   Codex de Résurrection — WEBFONTS
+   ------------------------------------------------------------
+   SUBSTITUTIONS (no original binaries were supplied — closest
+   Google Fonts matches, flagged in readme.md):
+     · Gothic titles ........ UnifrakturCook  (legible blackletter)
+     · Illuminated drop cap .. UnifrakturMaguntia (ornate textura)
+     · Quill body hand ....... Petit Formal Script (legible slanted quill)
+     · Signature / flourish .. Tangerine (calligraphic)
+     · Renaissance serif ..... EB Garamond (labels, fallbacks, alt body)
+   Loaded from the Google Fonts CDN via @import.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=UnifrakturMaguntia&family=Petit+Formal+Script&family=Tangerine:wght@400;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap');

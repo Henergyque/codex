@@ -1,0 +1,47 @@
+<!-- @dsCard group="Components" viewport="700x460" name="Typography" subtitle="GothicTitle · DropCap · Signature" -->
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  body { margin: 0; background: radial-gradient(120% 90% at 30% 18%, var(--parchment-100), var(--parchment-300)); }
+  .wrap { padding: 28px 34px; color: var(--text-body); }
+  .row { padding: 14px 0; border-bottom: 1px solid var(--rule-line); }
+  .row:last-child { border-bottom: none; }
+  .lbl { font-family: var(--font-serif); font-style: italic; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 8px; }
+  p.body { font-family: var(--font-hand); font-size: var(--fs-body); line-height: var(--lh-body); margin: 0; }
+</style>
+</head>
+<body>
+  <div class="wrap" id="root"></div>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <script src="../../_ds_bundle.js"></script>
+  <script type="text/babel">
+    const { GothicTitle, DropCap, Signature } = window.CodexDeRSurrectionDesignSystem_6d817d;
+    function Demo() {
+      return (
+        <>
+          <div className="row">
+            <div className="lbl">GothicTitle · xl gilt / lg</div>
+            <GothicTitle size="xl" gilt>Le Rituel de Résurrection</GothicTitle>
+            <div style={{ height: 8 }} />
+            <GothicTitle size="lg">L'Incantation</GothicTitle>
+          </div>
+          <div className="row">
+            <div className="lbl">DropCap + corps manuscrit</div>
+            <p className="body"><DropCap>V</DropCap>ous tenez entre vos mains le dernier souhait de deux âmes. Rien ici n'est écrit au hasard ; chaque page a été pensée avec amour, et scellée pour traverser les siècles.</p>
+          </div>
+          <div className="row">
+            <div className="lbl">Signature</div>
+            <Signature>Alexia &amp; Lily</Signature>
+          </div>
+        </>
+      );
+    }
+    ReactDOM.createRoot(document.getElementById('root')).render(<Demo />);
+  </script>
+</body>
+</html>

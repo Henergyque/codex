@@ -1,0 +1,41 @@
+/* ============================================================
+   Codex de Résurrection — TYPOGRAPHY TOKENS
+   ============================================================ */
+
+:root {
+  /* --- Font families --- */
+  --font-gothic: 'UnifrakturCook', 'UnifrakturMaguntia', serif;      /* titres calligraphie gothique */
+  --font-dropcap: 'UnifrakturMaguntia', 'UnifrakturCook', serif;     /* lettrine enluminée */
+  --font-hand: 'EB Garamond', 'Petit Formal Script', Georgia, serif;  /* corps : sérif penché lisible, façon plume */
+  --font-script: 'Tangerine', 'Petit Formal Script', cursive;        /* signature / fioritures */
+  --font-serif: 'EB Garamond', Georgia, serif;                       /* étiquettes, repli lisible */
+
+  /* --- Type scale (a manuscript page — compact, justified) --- */
+  --fs-dropcap: 4.4rem;   /* lettrine */
+  --fs-title: 2.55rem;    /* titre gothique de page */
+  --fs-title-sm: 1.5rem;  /* sous-titre gothique */
+  --fs-signature: 2.6rem; /* signature calligraphique */
+  --fs-lead: 1.12rem;     /* paragraphe d'introduction */
+  --fs-body: 1rem;        /* corps manuscrit */
+  --fs-body-sm: 0.9rem;   /* note, légende */
+  --fs-caption: 0.82rem;  /* légende d'illustration, marginalia */
+  --fs-folio: 1.05rem;    /* indicateur de page */
+  --fs-symbol: 1.4rem;    /* symbole alchimique en marge */
+  --fs-symbol-lg: 2.2rem; /* grand symbole décoratif */
+
+  /* --- Line heights --- */
+  --lh-tight: 1.1;   /* @kind font */
+  --lh-title: 1.12;  /* @kind font */
+  /* le manuscrit respire, mais compact comme un vrai grimoire */
+  --lh-body: 1.5;    /* @kind font */
+  --lh-lead: 1.45;   /* @kind font */
+
+  /* --- Letter spacing --- */
+  --ls-title: 0.02em;
+  --ls-gothic: 0.01em;
+  --ls-caption: 0.08em;  /* légendes en petites capitales espacées */
+
+  /* --- Weights --- */
+  --fw-body: 400;   /* @kind font */
+  --fw-title: 700;  /* @kind font */
+}

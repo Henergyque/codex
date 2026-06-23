@@ -1,0 +1,368 @@
+{
+  "plugins": [
+    "react",
+    "import"
+  ],
+  "rules": {
+    "react/forbid-elements": [
+      "warn",
+      {
+        "forbid": []
+      }
+    ],
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": [
+          {
+            "group": [
+              "components/ornament/**",
+              "components/page/**",
+              "components/typography/**",
+              "ui_kits/codex/**"
+            ],
+            "message": "Import design-system components from 'index.js', not component internals."
+          }
+        ]
+      }
+    ],
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]",
+        "message": "Raw hex color — use a design-system color token via var()."
+      },
+      {
+        "selector": "Literal[value=/\\b\\d+px\\b/]",
+        "message": "Raw px value — use a design-system spacing token via var()."
+      },
+      {
+        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:UnifrakturCook|UnifrakturMaguntia|Petit Formal Script|Tangerine|EB Garamond))/i]",
+        "message": "Font not provided by the design system. Available: UnifrakturCook, UnifrakturMaguntia, Petit Formal Script, Tangerine, EB Garamond."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='AlchemicalSymbol'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|size|color|strokeWidth|title|style|key|ref|className|style|children)$/]",
+        "message": "<AlchemicalSymbol> doesn't accept that prop. Declared props: name, size, color, strokeWidth, title, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='DropCap'] > JSXAttribute > JSXIdentifier[name!=/^(?:children|gilt|style|key|ref|className|style|children)$/]",
+        "message": "<DropCap> doesn't accept that prop. Declared props: children, gilt, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='GothicTitle'] > JSXAttribute > JSXIdentifier[name!=/^(?:children|size|gilt|align|as|style|key|ref|className|style|children)$/]",
+        "message": "<GothicTitle> doesn't accept that prop. Declared props: children, size, gilt, align, as, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='GothicTitle'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:sm|lg|xl)$/]",
+        "message": "<GothicTitle> size must be one of 'sm' | 'lg' | 'xl'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='GothicTitle'] > JSXAttribute[name.name='align'] > Literal[value!=/^(?:left|center|right)$/]",
+        "message": "<GothicTitle> align must be one of 'left' | 'center' | 'right'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='IlluminatedRule'] > JSXAttribute > JSXIdentifier[name!=/^(?:symbol|color|width|style|key|ref|className|style|children)$/]",
+        "message": "<IlluminatedRule> doesn't accept that prop. Declared props: symbol, color, width, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='IllustrationPlate'] > JSXAttribute > JSXIdentifier[name!=/^(?:src|alt|caption|width|frame|style|key|ref|className|style|children)$/]",
+        "message": "<IllustrationPlate> doesn't accept that prop. Declared props: src, alt, caption, width, frame, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='OfferingItem'] > JSXAttribute > JSXIdentifier[name!=/^(?:src|alt|name|purpose|symbol|style|key|ref|className|style|children)$/]",
+        "message": "<OfferingItem> doesn't accept that prop. Declared props: src, alt, name, purpose, symbol, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='PageControls'] > JSXAttribute > JSXIdentifier[name!=/^(?:page|total|onPrev|onNext|style|key|ref|className|style|children)$/]",
+        "message": "<PageControls> doesn't accept that prop. Declared props: page, total, onPrev, onNext, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Parchment'] > JSXAttribute > JSXIdentifier[name!=/^(?:side|children|style|contentStyle|key|ref|className|style|children)$/]",
+        "message": "<Parchment> doesn't accept that prop. Declared props: side, children, style, contentStyle."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Parchment'] > JSXAttribute[name.name='side'] > Literal[value!=/^(?:left|right)$/]",
+        "message": "<Parchment> side must be one of 'left' | 'right'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='RedThread'] > JSXAttribute > JSXIdentifier[name!=/^(?:orientation|thickness|shimmer|style|key|ref|className|style|children)$/]",
+        "message": "<RedThread> doesn't accept that prop. Declared props: orientation, thickness, shimmer, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='RedThread'] > JSXAttribute[name.name='orientation'] > Literal[value!=/^(?:horizontal|vertical)$/]",
+        "message": "<RedThread> orientation must be one of 'horizontal' | 'vertical'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Signature'] > JSXAttribute > JSXIdentifier[name!=/^(?:children|align|size|style|key|ref|className|style|children)$/]",
+        "message": "<Signature> doesn't accept that prop. Declared props: children, align, size, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Signature'] > JSXAttribute[name.name='align'] > Literal[value!=/^(?:left|center|right)$/]",
+        "message": "<Signature> align must be one of 'left' | 'center' | 'right'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Signature'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:sm|lg)$/]",
+        "message": "<Signature> size must be one of 'sm' | 'lg'."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/index.js"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "x-omelette": {
+    "components": {
+      "AlchemicalSymbol": {
+        "replaces": []
+      },
+      "DropCap": {
+        "replaces": []
+      },
+      "GothicTitle": {
+        "replaces": []
+      },
+      "IlluminatedRule": {
+        "replaces": []
+      },
+      "IllustrationPlate": {
+        "replaces": []
+      },
+      "OfferingItem": {
+        "replaces": []
+      },
+      "PageControls": {
+        "replaces": []
+      },
+      "Parchment": {
+        "replaces": []
+      },
+      "RedThread": {
+        "replaces": []
+      },
+      "Signature": {
+        "replaces": []
+      }
+    },
+    "tokens": [
+      "--accent-gilt",
+      "--accent-thread",
+      "--accent-thread-lit",
+      "--bg-room",
+      "--blood-red",
+      "--blood-red-bright",
+      "--bordeaux-500",
+      "--bordeaux-700",
+      "--bordeaux-900",
+      "--border-frame",
+      "--border-gilt",
+      "--border-hair",
+      "--border-ink",
+      "--candle-core",
+      "--candle-fade",
+      "--candle-mid",
+      "--dropcap-fill",
+      "--dropcap-gilt",
+      "--dur-fade",
+      "--dur-flip",
+      "--dur-thread",
+      "--ease-page",
+      "--ease-soft",
+      "--font-dropcap",
+      "--font-gothic",
+      "--font-hand",
+      "--font-script",
+      "--font-serif",
+      "--fs-body",
+      "--fs-body-sm",
+      "--fs-caption",
+      "--fs-dropcap",
+      "--fs-folio",
+      "--fs-lead",
+      "--fs-signature",
+      "--fs-symbol",
+      "--fs-symbol-lg",
+      "--fs-title",
+      "--fs-title-sm",
+      "--fw-body",
+      "--fw-title",
+      "--glow-candle",
+      "--gold-100",
+      "--gold-300",
+      "--gold-500",
+      "--gold-700",
+      "--gold-900",
+      "--ink-deep",
+      "--ink-faded",
+      "--ink-sepia",
+      "--ink-sepia-soft",
+      "--leather-600",
+      "--leather-700",
+      "--leather-800",
+      "--leather-900",
+      "--lh-body",
+      "--lh-lead",
+      "--lh-tight",
+      "--lh-title",
+      "--ls-caption",
+      "--ls-gothic",
+      "--ls-title",
+      "--margin-symbol",
+      "--margin-symbol-gilt",
+      "--page-gutter",
+      "--page-margin",
+      "--parchment-100",
+      "--parchment-200",
+      "--parchment-300",
+      "--parchment-400",
+      "--parchment-500",
+      "--parchment-burnt",
+      "--parchment-edge",
+      "--radius-frame",
+      "--radius-none",
+      "--radius-page",
+      "--radius-seal",
+      "--rule-line",
+      "--shadow-book",
+      "--shadow-inset-page",
+      "--shadow-page",
+      "--shadow-seal",
+      "--shadow-spine",
+      "--space-1",
+      "--space-2",
+      "--space-3",
+      "--space-4",
+      "--space-5",
+      "--space-6",
+      "--space-7",
+      "--space-8",
+      "--space-9",
+      "--stone-bg",
+      "--stone-bg-2",
+      "--surface-binding",
+      "--surface-page",
+      "--surface-page-shadow",
+      "--text-body",
+      "--text-faded",
+      "--text-muted",
+      "--title-color",
+      "--title-gilt"
+    ],
+    "tokenKinds": {
+      "--parchment-100": "color",
+      "--parchment-200": "color",
+      "--parchment-300": "color",
+      "--parchment-400": "color",
+      "--parchment-500": "color",
+      "--parchment-edge": "color",
+      "--parchment-burnt": "color",
+      "--ink-sepia": "color",
+      "--ink-sepia-soft": "color",
+      "--ink-deep": "color",
+      "--ink-faded": "color",
+      "--leather-900": "color",
+      "--leather-800": "color",
+      "--leather-700": "color",
+      "--leather-600": "color",
+      "--stone-bg": "color",
+      "--stone-bg-2": "color",
+      "--bordeaux-900": "color",
+      "--bordeaux-700": "color",
+      "--bordeaux-500": "color",
+      "--blood-red": "color",
+      "--blood-red-bright": "color",
+      "--gold-900": "color",
+      "--gold-700": "color",
+      "--gold-500": "color",
+      "--gold-300": "color",
+      "--gold-100": "color",
+      "--candle-core": "color",
+      "--candle-mid": "color",
+      "--candle-fade": "color",
+      "--bg-room": "color",
+      "--surface-page": "color",
+      "--surface-page-shadow": "shadow",
+      "--surface-binding": "color",
+      "--text-body": "font",
+      "--text-muted": "font",
+      "--text-faded": "font",
+      "--title-color": "color",
+      "--title-gilt": "color",
+      "--dropcap-fill": "color",
+      "--dropcap-gilt": "color",
+      "--accent-thread": "color",
+      "--accent-thread-lit": "color",
+      "--accent-gilt": "color",
+      "--rule-line": "color",
+      "--margin-symbol": "spacing",
+      "--margin-symbol-gilt": "spacing",
+      "--font-gothic": "font",
+      "--font-dropcap": "font",
+      "--font-hand": "font",
+      "--font-script": "font",
+      "--font-serif": "font",
+      "--fs-dropcap": "spacing",
+      "--fs-title": "spacing",
+      "--fs-title-sm": "spacing",
+      "--fs-signature": "spacing",
+      "--fs-lead": "spacing",
+      "--fs-body": "spacing",
+      "--fs-body-sm": "spacing",
+      "--fs-caption": "spacing",
+      "--fs-folio": "spacing",
+      "--fs-symbol": "spacing",
+      "--fs-symbol-lg": "spacing",
+      "--lh-tight": "font",
+      "--lh-title": "font",
+      "--lh-body": "font",
+      "--lh-lead": "font",
+      "--ls-title": "spacing",
+      "--ls-gothic": "spacing",
+      "--ls-caption": "spacing",
+      "--fw-body": "font",
+      "--fw-title": "font",
+      "--space-1": "spacing",
+      "--space-2": "spacing",
+      "--space-3": "spacing",
+      "--space-4": "spacing",
+      "--space-5": "spacing",
+      "--space-6": "spacing",
+      "--space-7": "spacing",
+      "--space-8": "spacing",
+      "--space-9": "spacing",
+      "--page-margin": "spacing",
+      "--page-gutter": "spacing",
+      "--radius-none": "radius",
+      "--radius-page": "radius",
+      "--radius-seal": "radius",
+      "--radius-frame": "radius",
+      "--border-hair": "color",
+      "--border-gilt": "color",
+      "--border-ink": "color",
+      "--border-frame": "color",
+      "--shadow-page": "shadow",
+      "--shadow-book": "shadow",
+      "--shadow-spine": "shadow",
+      "--shadow-inset-page": "shadow",
+      "--shadow-seal": "shadow",
+      "--glow-candle": "color",
+      "--ease-page": "other",
+      "--ease-soft": "other",
+      "--dur-flip": "other",
+      "--dur-fade": "other",
+      "--dur-thread": "other"
+    },
+    "fontFamilies": [
+      "EB Garamond",
+      "Petit Formal Script",
+      "Tangerine",
+      "UnifrakturCook",
+      "UnifrakturMaguntia"
+    ]
+  }
+}

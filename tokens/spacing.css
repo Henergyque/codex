@@ -1,0 +1,56 @@
+/* ============================================================
+   Codex de Résurrection — SPACING, BORDERS, SHADOWS, MOTION
+   ============================================================ */
+
+:root {
+  /* --- Spacing scale (8px base, named for the page) --- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  --page-margin: clamp(28px, 4vw, 56px);  /* marge de parchemin */
+  --page-gutter: 40px;                     /* gouttière vers la reliure */
+
+  /* --- Radii (the codex is mostly hard-edged; only soft worn corners) --- */
+  --radius-none: 0px;
+  --radius-page: 3px;     /* coin de page à peine adouci */
+  --radius-seal: 50%;     /* fermoirs, sceaux ronds */
+  --radius-frame: 2px;    /* cadre d'illustration */
+
+  /* --- Borders --- */
+  --border-hair: 1px solid var(--rule-line);
+  --border-gilt: 1.5px solid var(--gold-700);
+  --border-ink: 1.5px solid var(--ink-sepia);
+  --border-frame: 2px double var(--ink-sepia-soft); /* cadre de planche gravée */
+
+  /* --- Shadows (warm, candle-cast) --- */
+  --shadow-page: 0 18px 50px -20px rgba(0,0,0,0.75);
+  --shadow-book: 0 40px 120px -30px rgba(0,0,0,0.85);
+  --shadow-spine: inset 0 0 60px -10px rgba(0,0,0,0.55);     /* ombre vers la couture centrale */
+  --shadow-inset-page: inset 0 0 120px rgba(92,58,28,0.20);  /* vignettage du parchemin */
+  --shadow-seal: 0 2px 6px rgba(0,0,0,0.5), inset 0 1px 2px rgba(255,255,255,0.2);
+
+  /* --- Candle glow (radial overlay) --- */
+  --glow-candle: radial-gradient(
+    ellipse 70% 80% at 50% 40%,
+    var(--candle-mid) 0%,
+    var(--candle-fade) 65%
+  );
+
+  /* --- Motion : douce, feutrée, solennelle --- */
+  /* tournement de page */
+  --ease-page: cubic-bezier(0.62, 0.02, 0.2, 1); /* @kind other */
+  --ease-soft: cubic-bezier(0.4, 0, 0.2, 1); /* @kind other */
+  /* page qui se tourne */
+  --dur-flip: 1100ms; /* @kind other */
+  /* fondu du contenu */
+  --dur-fade: 600ms; /* @kind other */
+  /* frémissement du fil rouge */
+  --dur-thread: 2600ms; /* @kind other */
+}

@@ -1,0 +1,49 @@
+<!-- @dsCard group="Codex" viewport="1100x680" name="Le Codex — livre interactif" subtitle="Open grimoire, 3D page-flip, 3 double-pages" -->
+<!-- @startingPoint section="Codex" subtitle="Interactive grimoire with 3D page-flip" viewport="1100x680" -->
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Codex de Résurrection</title>
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  html, body { margin: 0; height: 100%; background: var(--stone-bg); }
+  /* turn-the-page corner affordance */
+  .pageCorner {
+    position: absolute; width: 64px; height: 64px; bottom: 0; border: none; cursor: pointer;
+    background: transparent; padding: 0; z-index: 20; transition: width .25s var(--ease-soft), height .25s var(--ease-soft);
+  }
+  .pageCorner.next {
+    right: 0;
+    background: linear-gradient(225deg, rgba(46,32,19,.34) 0%, rgba(46,32,19,.10) 45%, transparent 60%);
+    border-bottom-right-radius: 2px;
+    box-shadow: inset -1px -1px 0 rgba(138,106,62,.4);
+  }
+  .pageCorner.prev {
+    left: 0;
+    background: linear-gradient(135deg, rgba(46,32,19,.34) 0%, rgba(46,32,19,.10) 45%, transparent 60%);
+    border-bottom-left-radius: 2px;
+    box-shadow: inset 1px -1px 0 rgba(138,106,62,.4);
+  }
+  .pageCorner:hover { width: 84px; height: 84px; }
+  @keyframes codex-flip-next { from { transform: rotateY(0deg); } to { transform: rotateY(-180deg); } }
+  @keyframes codex-flip-prev { from { transform: rotateY(0deg); } to { transform: rotateY(180deg); } }
+  @keyframes codex-leaf-shade { 0% { opacity: 0; } 45% { opacity: .5; } 100% { opacity: 0; } }
+  @keyframes codex-face-front { 0%,49.99% { visibility: visible; } 50%,100% { visibility: hidden; } }
+  @keyframes codex-face-back  { 0%,49.99% { visibility: hidden; } 50%,100% { visibility: visible; } }
+</style>
+</head>
+<body>
+  <div id="root"></div>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <script src="../../_ds_bundle.js"></script>
+  <script type="text/babel" src="pages.jsx"></script>
+  <script type="text/babel" src="Codex.jsx"></script>
+  <script type="text/babel">
+    ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(window.CodexApp));
+  </script>
+</body>
+</html>

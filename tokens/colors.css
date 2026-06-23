@@ -1,0 +1,74 @@
+/* ============================================================
+   Codex de Résurrection — COLOR TOKENS
+   Palette : ivoire vieilli, brun parchemin, bordeaux profond,
+   or antique, encre sépia, accents rouge sang.
+   ============================================================ */
+
+:root {
+  /* --- Parchemin (parchment) --- */
+  --parchment-100: #f3ead2; /* lightest, highlight of a page */
+  --parchment-200: #ece0c2; /* default page field */
+  --parchment-300: #e0d0aa; /* aged mid-tone */
+  --parchment-400: #cdb486; /* shadowed / stained area */
+  --parchment-500: #b6996a; /* deep stain */
+  --parchment-edge: #8a6a3e; /* worn margin */
+  --parchment-burnt: #5c3a1c; /* burnt, irregular border */
+
+  /* --- Encre (ink) --- */
+  --ink-sepia: #4f3a26; /* body text, brown sepia ink */
+  --ink-sepia-soft: #6b5236; /* secondary text, faded */
+  --ink-deep: #2e2013; /* darkest ink, headings shadow */
+  --ink-faded: #8a7350; /* very faded marginalia */
+
+  /* --- Cuir / pierre / bois (leather, stone, wood ground) --- */
+  --leather-900: #140c06; /* deepest binding shadow */
+  --leather-800: #1d130b; /* dark patinated leather */
+  --leather-700: #2a1a0f; /* leather face */
+  --leather-600: #3a2614; /* leather highlight */
+  --stone-bg: #110d09; /* the dark room behind the book */
+  --stone-bg-2: #1a140d; /* warmer stone */
+
+  /* --- Bordeaux & rouge sang (deep red, blood red) --- */
+  --bordeaux-900: #4a1212; /* darkest red, shadowed initial */
+  --bordeaux-700: #6e1d1c; /* gothic title red */
+  --bordeaux-500: #8c2420; /* rich vermilion */
+  --blood-red: #a8231b; /* the red thread / accents */
+  --blood-red-bright: #c8362a; /* lit thread highlight */
+
+  /* --- Or antique (antique gold) --- */
+  --gold-900: #7a5e22; /* deep shadowed gold */
+  --gold-700: #a07d2e; /* antique gold base */
+  --gold-500: #c2a04a; /* gold leaf */
+  --gold-300: #e0c573; /* lit gold highlight */
+  --gold-100: #f3e3ab; /* gold glint */
+
+  /* --- Lueur de bougie (candle glow) --- */
+  --candle-core: #ffd98a;
+  --candle-mid: rgba(214, 150, 70, 0.45);
+  --candle-fade: rgba(40, 24, 10, 0);
+
+  /* ============================================================
+     SEMANTIC ALIASES
+     ============================================================ */
+  --bg-room: var(--stone-bg);
+  --surface-page: var(--parchment-200);
+  --surface-page-shadow: var(--parchment-400);
+  --surface-binding: var(--leather-700);
+
+  --text-body: var(--ink-sepia);
+  --text-muted: var(--ink-sepia-soft);
+  --text-faded: var(--ink-faded);
+
+  --title-color: #43160f; /* dark sepia-bordeaux, like the reference */
+  --title-gilt: var(--gold-500);
+  --dropcap-fill: var(--bordeaux-700);
+  --dropcap-gilt: var(--gold-500);
+
+  --accent-thread: var(--blood-red);
+  --accent-thread-lit: var(--blood-red-bright);
+  --accent-gilt: var(--gold-500);
+
+  --rule-line: rgba(79, 58, 38, 0.32); /* hairline divider in sepia */
+  --margin-symbol: rgba(110, 29, 28, 0.55); /* alchemical symbols in margin */
+  --margin-symbol-gilt: rgba(160, 125, 46, 0.6);
+}
